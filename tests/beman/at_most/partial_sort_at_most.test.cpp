@@ -9,6 +9,8 @@
 
 using namespace beman::at_most;
 
+namespace {
+
 template <typename Container, typename Compare = std::less<>>
 void expect_equivalent_to_std(Container v, int n, Compare comp = {}) {
     auto v_std     = v;
@@ -185,3 +187,5 @@ TEST(PartialSortAtMostTest, RangesConstexprStaticAssert) {
     static_assert(result);
     EXPECT_TRUE(result);
 }
+
+} // namespace
