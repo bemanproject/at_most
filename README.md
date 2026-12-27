@@ -51,7 +51,31 @@ int main() {
 }
 ```
 
-Full runnable examples can be found in [`examples/`](examples/).
+### Usage: nth_element_at_most
+
+The following code snippet illustrates how we can find the 3rd smallest element of a vector:
+
+```cpp
+#include <beman/at_most/at_most.hpp>
+#include <vector>
+#include <iostream>
+
+int main() {
+    std::vector<int> v = {5, 4, 3, 2, 1};
+
+    // Put the 3rd smallest element (index 2) in its sorted position
+    beman::at_most::nth_element_at_most(v.begin(), v.end(), 2);
+
+    // Output: 3
+    std::cout << v[2] << "\n";
+
+    return 0;
+}
+```
+
+Full runnable examples can be found in [`examples/`](examples/). Or try them on Compiler Explorer:
+[top_scores.cpp@Compiler Explorer](https://godbolt.org/z/cbKT97Kc7) and
+[latencies.cpp@Compiler Explorer](https://godbolt.org/z/T3Pv8r5nb).
 
 ## Dependencies
 
