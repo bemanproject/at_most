@@ -45,5 +45,6 @@ repos:
     rev: 9d6c974eba684ea4d3541d943cbaa6ce8a7a5bc9  # frozen: v0.5.4
     hooks:
     - id: beman-tidy
+      args: [".", "--verbose", "--require-all"]
 
 exclude: 'cookiecutter/|infra/|port/'

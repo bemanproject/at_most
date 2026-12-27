@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.30...4.4)
 
 project(
     beman.at_most
-    DESCRIPTION "Safe versions of partial_sort and get_nth_element (P3735)"
+    DESCRIPTION "Safe versions of partial_sort and nth_element (P3735)"
     LANGUAGES CXX
     VERSION 0.1.0
 )

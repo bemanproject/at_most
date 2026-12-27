@@ -1,4 +1,4 @@
-# beman.at_most: Safe versions of partial_sort and get_nth_element (P3735)
+# beman.at_most: Safe versions of partial_sort and nth_element (P3735)
 
 <!--
 SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -10,10 +10,10 @@ SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 [![Lint Check (pre-commit)](https://github.com/bemanproject/at_most/actions/workflows/pre-commit-check.yml/badge.svg)](https://github.com/bemanproject/at_most/actions/workflows/pre-commit-check.yml)
 [![Coverage](https://coveralls.io/repos/github/bemanproject/at_most/badge.svg?branch=main)](https://coveralls.io/github/bemanproject/at_most?branch=main)
 ![Standard Target](https://github.com/bemanproject/beman/blob/main/images/badges/cpp29.svg)
-[![Compiler Explorer Example](https://img.shields.io/badge/Try%20it%20on%20Compiler%20Explorer-grey?logo=compilerexplorer&logoColor=67c52a)](https://wg21.link/P3735R1)
+[![Compiler Explorer Example](https://img.shields.io/badge/Try%20it%20on%20Compiler%20Explorer-grey?logo=compilerexplorer&logoColor=67c52a)](https://godbolt.org/z/cbKT97Kc7)
 <!-- markdownlint-restore -->
 
-`beman.at_most` is (... TODO: description).
+`beman.at_most` is a library with versions of `std::partial_sort` and `std::nth_element` that take a count instead of an iterator, so a count larger than the range is not undefined behavior.
 
 **Implements**: `partial_sort_at_most` and `nth_element_at_most` proposed in [partial_sort_at_most, nth_element_at_most (P3735R1)](https://wg21.link/P3735R1).
 
