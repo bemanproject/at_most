@@ -5,6 +5,7 @@
 #include <vector>
 #include <algorithm>
 #include <array>
+#include <stdexcept>
 
 using namespace beman::at_most;
 
@@ -47,6 +48,15 @@ TEST(NthElementAtMostTest, EdgeCases) {
     expect_equivalent_to_std(v, -1);
     expect_equivalent_to_std(v, 3);
     expect_equivalent_to_std(v, 100);
+}
+
+struct ThrowingCompare {
+    bool operator()(int, int) const { throw std::runtime_error("compare"); }
+};
+
+TEST(NthElementAtMostTest, ComparatorThrows) {
+    std::vector<int> v = {5, 4, 3, 2, 1};
+    EXPECT_THROW(nth_element_at_most(v.begin(), v.end(), 2, ThrowingCompare{}), std::runtime_error);
 }
 
 TEST(NthElementAtMostTest, ConstexprStaticAssert) {
@@ -163,6 +173,10 @@ TEST(NthElementAtMostTest, RangesRawArray) {
     ranges::nth_element_at_most(arr, arr + 3, -1);
     ranges::nth_element_at_most(arr, arr + 3, 100);
     ranges::nth_element_at_most(arr, arr + 3, 1);
+}
+
+TEST(NthElementAtMostTest, RangesComparatorThrows) {
+    EXPECT_THROW(ranges::nth_element_at_most(std::vector<int>{3, 2, 1}, 2, ThrowingCompare{}), std::runtime_error);
 }
 
 TEST(NthElementAtMostTest, RangesConstexprStaticAssert) {

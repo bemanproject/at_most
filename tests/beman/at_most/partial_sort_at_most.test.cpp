@@ -6,6 +6,7 @@
 #include <deque>
 #include <algorithm>
 #include <array>
+#include <stdexcept>
 
 using namespace beman::at_most;
 
@@ -61,11 +62,15 @@ TEST(PartialSortAtMostTest, RawPointerArray) {
     for (int i = 0; i < 5; ++i) {
         EXPECT_EQ(arr[i], v[i]);
     }
+
+    partial_sort_at_most(arr, arr + 5, 100);
+    EXPECT_TRUE(std::is_sorted(arr, arr + 5));
 }
 
 TEST(PartialSortAtMostTest, DequeVariety) {
     std::deque<int> d = {10, 5, 2, 8, 1};
     expect_equivalent_to_std(d, 3);
+    expect_equivalent_to_std(d, 100);
 }
 
 // Comparator Variety
@@ -100,6 +105,22 @@ TEST(PartialSortAtMostTest, CustomStruct) {
     expect_equivalent_to_std(v, -1, CustomLess{});
     expect_equivalent_to_std(v, 5, CustomLess{});
     expect_equivalent_to_std(v, 100, CustomLess{});
+}
+
+// Exceptions
+
+struct ThrowingCompare {
+    bool operator()(int, int) const { throw std::runtime_error("compare"); }
+};
+
+TEST(PartialSortAtMostTest, ComparatorThrows) {
+    std::vector<int> v = {5, 4, 3, 2, 1};
+    EXPECT_THROW(partial_sort_at_most(v.begin(), v.end(), 2, ThrowingCompare{}), std::runtime_error);
+    EXPECT_THROW(partial_sort_at_most(v.begin(), v.end(), 100, ThrowingCompare{}), std::runtime_error);
+
+    std::deque<int> d = {5, 4, 3, 2, 1};
+    EXPECT_THROW(partial_sort_at_most(d.begin(), d.end(), 2, ThrowingCompare{}), std::runtime_error);
+    EXPECT_THROW(partial_sort_at_most(d.begin(), d.end(), 100, ThrowingCompare{}), std::runtime_error);
 }
 
 // Compile-Time tests
@@ -176,6 +197,15 @@ TEST(PartialSortAtMostTest, RangesSentinel) {
         ++it1;
         ++it2;
     }
+}
+
+TEST(PartialSortAtMostTest, RangesRValue) {
+    auto res = ranges::partial_sort_at_most(std::vector<int>{3, 2, 1}, 100);
+    static_assert(std::same_as<decltype(res), std::ranges::dangling>);
+}
+
+TEST(PartialSortAtMostTest, RangesComparatorThrows) {
+    EXPECT_THROW(ranges::partial_sort_at_most(std::vector<int>{3, 2, 1}, 2, ThrowingCompare{}), std::runtime_error);
 }
 
 TEST(PartialSortAtMostTest, RangesConstexprStaticAssert) {
