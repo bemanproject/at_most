@@ -6,7 +6,7 @@ project(
     beman.at_most
     DESCRIPTION "Safe versions of partial_sort and nth_element (P3735)"
     LANGUAGES CXX
-    VERSION 0.1.0
+    VERSION 0.1.1
 )
 
 # [CMAKE.SKIP_TESTS]
