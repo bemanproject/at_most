@@ -20,10 +20,10 @@ permissions:
 
 jobs:
   beman-submodule-check:
-    uses: bemanproject/infra-workflows/.github/workflows/reusable-beman-submodule-check.yml@1.7.6
+    uses: bemanproject/infra-workflows/.github/workflows/reusable-beman-submodule-check.yml@1.8.1
 
   preset-test:
-    uses: bemanproject/infra-workflows/.github/workflows/reusable-beman-preset-test.yml@1.7.6
+    uses: bemanproject/infra-workflows/.github/workflows/reusable-beman-preset-test.yml@1.8.1
     with:
       matrix_config: >
         [
@@ -38,7 +38,7 @@ jobs:
         ]
 
   build-and-test:
-    uses: bemanproject/infra-workflows/.github/workflows/reusable-beman-build-and-test.yml@1.7.6
+    uses: bemanproject/infra-workflows/.github/workflows/reusable-beman-build-and-test.yml@1.8.1
     with:
       matrix_config: >
         {
@@ -180,7 +180,7 @@ jobs:
         }
 
   vcpkg-ci:
-    uses: bemanproject/infra-workflows/.github/workflows/reusable-beman-vcpkg-ci.yml@1.7.6
+    uses: bemanproject/infra-workflows/.github/workflows/reusable-beman-vcpkg-ci.yml@1.8.1
     with:
       port_name: beman-at-most
 
@@ -190,4 +190,4 @@ jobs:
     permissions:
       contents: read
       issues: write
-    uses: bemanproject/infra-workflows/.github/workflows/reusable-beman-create-issue-when-fault.yml@1.7.6
+    uses: bemanproject/infra-workflows/.github/workflows/reusable-beman-create-issue-when-fault.yml@1.8.1
